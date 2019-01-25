@@ -6,23 +6,25 @@ The following files and folders *need* to be located in your ShooterGame folder.
 ServerGrid.json
 ~~~~~~~~~~~~~~~
 *Required*
+https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.json[View Example] +
 
 This is your main json file containing the layout of islands, server ip, port, and grid location information, and some settings for your servers.
 
 ServerGrid.ServerOnly.json
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 *Required*
+https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.ServerOnly.json[View Example] +
 
 This is a json file that contains redis database connection information.
 
 ServerGrid (Folder)
 ~~~~~~~~~~~~~~~~~~~
-*Required*
-This folder will hold your MapImg.jpg file. This file will be used when displaying the in game map.
+*Required* +
+Create this folder by typing `mkdir ServerGrid` in your ShooterGame directory. This folder will hold your MapImg.jpg file. This file will be used when displaying the in game map.
 
 ServerGrid/MapImg.jpg
 ~~~~~~~~~~~~~~~~~~~~~
-*Required*
-https://github.com/BoiseComputer/atlas-server-tools/raw/master/map/MapImg.jpg[Download]
+*Required* +
+https://github.com/BoiseComputer/atlas-server-tools/raw/master/map/MapImg.jpg[View Example] +
 
 This is the image representing your map. Place this file in the ServerGrid folder you created under your ShooterGame directory.
