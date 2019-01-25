@@ -5,14 +5,14 @@ The following files and folders *need* to be located in your ShooterGame folder.
 
 ServerGrid.json
 ~~~~~~~~~~~~~~~
-*Required*
+*Required* +
 https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.json[View Example] +
 
 This is your main json file containing the layout of islands, server ip, port, and grid location information, and some settings for your servers.
 
 ServerGrid.ServerOnly.json
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-*Required*
+*Required* +
 https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.ServerOnly.json[View Example] +
 
 This is a json file that contains redis database connection information.
