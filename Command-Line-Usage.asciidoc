@@ -1,4 +1,4 @@
-= Command Line Usage
+Usage
 -----
 
 `atlasmanager [Global Options] <command> [Command Options] [Command Args] [Instances]`
