@@ -1,0 +1,330 @@
+= Configuration files
+---------------------
+
+Global configuration
+~~~~~~~~~~~~~~~~~~~~
+
+Global configuration is stored in `/etc/atlasmanager/atlasmanager.cfg`
+and/or `~/.atlasmanager.cfg`.
+
+The following options cannot be overridden in the instance config
+files:
+
+[horizontal]
+`atlasstChannel`::
+    Specifies the release channel (git branch) to use when
+    upgrading the ATLAS server tools
+
+`install_bindir`::
+`install_libexecdir`::
+`install_datadir`::
+    Set by the installer to specify where to install the executable
+    and data files
+
+`configfile_<name>`::
+    Paths to the specified instance config files
+
+`defaultinstance`::
+    The default instance to use if no instance is specified
+
+`steamcmd_user`::
+    The user under which the tools should be run.  Set to `--me`
+    in `~/.atlasmanager.cfg` in the case of a user-install
+
+The following options can be overridden on a per-instance basis:
+
+[horizontal]
+`steamcmdroot`::
+    The directory in which `SteamCMD` is installed
+
+`steamcmdexec`::
+    The `steamcmd.sh` executable
+
+`steamcmd_appinfocache`::
+    The path to the Steam appinfo cache file.
+    Most systems will have this in `$HOME/Steam/appcache/appinfo.vdf`, 
+    but some systems have this instead in `$HOME/.steam/appcache/appinfo.vdf`.
+    You will need to modify this setting if this is the case.
+
+`steamcmd_workshoplog`::
+    The path to the Steam workshop log file.
+    Most systems will have this in `$HOME/Steam/logs/workshop_log.txt`,
+    but some systems have this instead in `$HOME/.steam/logs/workshop_log.txt`.
+    You will need to modify this setting if this is the case.
+
+`steamdataroot`::
+    The path to the SteamCMD data.
+    Defaults to `$steamcmdroot`
+    Some SteamCMD installations store downloaded files (workshop
+    files, etc.) in /home/.steam instead of in the steamcmd
+    directory.
+
+`steamworkshopdir`::
+    The path to the SteamCMD workshop directory.
+    Defaults to `$steamdataroot/steamapps/workshop`
+    Some SteamCMD installations use `SteamApps` as the steamapps directory
+    instead of `steamapps`
+
+`atlasserverexec`::
+    The relative path within an ATLAS server install where the
+    ATLAS server executable can be found.
+    For the standard ATLAS server, this should be `ShooterGame/Binaries/Linux/ShooterGameServer`
+
+`atlasbackupdir`::
+    The directory in which to store backups.  Can be overridden in
+    the instance config.
+
+`atlaswarnminutes`::
+    The number of minutes over which the shutdown and update warnings
+    should be run
+
+`atlasautorestartfile`::
+    The relative path within an ATLAS server install to place the
+    autorestart lock file
+
+`atlasAlwaysRestartOnCrash`::
+    Set to `true` to enable automatically restarting even when the
+    server has not become ready for player connections.
+    Be aware that this may cause the server to enter an endless
+    crash-restart loop if the cause of the crash is not resolved.
+
+`atlasAutoUpdateOnStart`::
+    Set to `true` to enable updating before server startup
+
+`atlasBackupPreUpdate`::
+    Set to `true` to enable automatic backups before updating
+
+`atlasStagingDir`::
+    Sets the staging directory in order to download updates
+    before shutting down the server
+
+`atlasMaxBackupSizeMB`::
+    Limits the size of the stored backups
+
+`atlasPriorityBoost`::
+    Attempts to boost the priority of the ATLAS server.
+    Negative values give a higher priority, and positive values give a lower priority.
+    Requires `sudo` and `renice`
+
+`atlasCpuAffinity`::
+    Attempts to set the CPU affinity of the ATLAS server.
+    Setting is a comma-delimited list of processor indices on which the server should run.
+    Requires `sudo` and `taskset`
+
+`msgWarnUpdateMinutes`::
+`msgWarnUpdateSeconds`::
+`msgWarnRestartMinutes`::
+`msgWarnRestartSeconds`::
+`msgWarnShutdownMinutes`::
+`msgWarnShutdownSeconds`::
+    Templated messages for warnings, where `%d` is replaced with the
+    number of minutes / seconds before the update / restart / shutdown
+
+`msgWarnReason`::
+`msgTimeMinutes`::
+`msgTimeSeconds`::
+`msgReasonUpdateApp`::
+`msgReasonUpdateMod`::
+`msgReasonUpdateAppMod`::
+`msgReasonRestart`::
+`msgReasonShutdown`::
+    Alternative templated messages for warnings with the following
+    replacement parameters:
+
+    `{reason}`;;
+        Valid in `msgWarnReason`, replaced at runtime with the appropriate `msgReason*` template
+
+    `{time}`;;
+        Valid in `msgWarnReason` and `msgReason*`, replaced at runtime with the appropriate `msgTime*` template
+
+    `{modnamesupdated}`;;
+        Valid in `msgReason*Mod`, replaced at runtime with a comma-delimited list of updated mod names
+
+    `{minutes}`;;
+        Valid in `msgTimeMinutes`, replaced at runtime with minutes remaining until shutdown
+
+    `{seconds}`;;
+        Valid in `msgTimeSeconds`, replaced at runtime with seconds remaining until shutdown
+
+`discordWebhookURL`::
+    Discord Webhook URL - server status messages and update warning messages will be sent through
+    this if specified
+
+`notifyTemplate`::
+    Template to use for sending messages through Discord webhook, with
+    the following replacement parameters:
+
+    `{instance}`;;
+        Instance name
+
+    `{server}`;;
+        Server hostname
+
+    `{msg}`;;
+        Message
+
+`notifyMsgShuttingDown`::
+    Message to be sent when shutting down. Use `-` to disable.
+
+`notifyMsgStarting`::
+    Message to be sent when starting. Use `-` to disable.
+
+`notifyMsgServerUp`::
+    Message to be sent when server starts listening. Use `-` to disable.
+
+`notifyMsgStoppedListening`::
+    Message to be sent when server has stopped listening for more than 1 minute. Use `-` to disable.
+
+`notifyMsgServerTerminated`::
+    Message to be sent when server has crashed and is being restarted. Use `-` to disable.
+
+`noNotifyWarn`::
+    Disable notification at start of shutdown warning period
+
+`logdir`::
+    Specifies where to store log files
+
+`appid`::
+    The Steam AppID of the ATLAS server
+
+`mod_appid`::
+    The Steam AppID of the ATLAS client (used for downloading mods)
+
+`mod_branch`::
+    The Mod branch (`Windows` or `Linux`) to use.  Virtually all mods
+    use the `Windows` branch for the ATLAS server, and the `Linux`
+    branch almost always crashes the server
+
+ATLAS server options:
+
+[horizontal]
+`serverMap`::
+    The map the server should use
+
+`serverMapModId`::
+    Uses the `-MapModID=<modid>?...` option to specify the server map
+    mod ID
+
+`atlas_<optname>="<optval>"`::
+    Specifies the options to use in the `Map?Option=Val?...` option
+    string passed to the server
+
+`atlas_<optname>=""`::
+    Specifies an option without a value - `Map?Option?...`
+
+`atlasflag_<optname>=<anything>`::
+    Specifies a dash-option without a value (i.e. flag) - e.g.
+    `atlasflag_DisableDeathSpectator=true` adds the
+    `-DisableDeathSpectator` flag
+
+`atlasopt_<optname>="<optval>"`::
+    Specifies a dash-option with a value - e.g.
+    `atlasopt_StructureDestructionTag=DestroySwampSnowStructures` adds
+    the `-StructureDestructionTag=DestroySwampSnowStructures`
+    option.
+
+Instance config files
+~~~~~~~~~~~~~~~~~~~~~
+
+Instance config files are stored under
+`/etc/atlasmanager/instances/<instancename>.cfg`,
+`~/.config/atlasmanager/instances/<instancename>.cfg`
+or as specified in the `configfile_<instancename>` options in
+the global config.
+
+[horizontal]
+`atlasserverroot`::
+    The directory under which the ATLAS server is installed
+
+`serverMap`::
+    The map the server should use
+
+`serverMapModId`::
+    Uses the `-MapModID=<modid>?...` option to specify the server map
+    mod ID
+
+`atlas_<optname>="<optval>"`::
+    Specifies the options to use in the `Map?Option=Val?...` option
+    string passed to the server
+
+`atlas_<optname>=""`::
+    Specifies an option without a value - `Map?Option?...`
+
+`atlasflag_<optname>=<anything>`::
+    Specifies a dash-option without a value (i.e. flag) - e.g.
+    `atlasflag_DisableDeathSpectator=true` adds the
+    `-DisableDeathSpectator` flag
+
+`atlasopt_<optname>="<optval>"`::
+    Specifies a dash-option with a value - e.g.
+    `atlasopt_StructureDestructionTag=DestroySwampSnowStructures` adds
+    the `-StructureDestructionTag=DestroySwampSnowStructures`
+    option.
+
+`atlasmod_<modnum>=<modtype>`::
+    Specifies a mod that can be enabled or disabled using
+    `enablemod` and `disablemod`.  Note that mod ids specified
+    using these options are in addition to those specified directly
+    in the `atlas_GameModIds` option, and override those specified in the
+    `atlas_MapModId`, `serverMapMod` and `atlas_TotalConversionMod`
+    options.  Options are processed in the order they are specified
+    in the instance config file, and `atlasmod_*` options in the
+    common config file are not applied.
+    Mod types:
+
+    `game`;;
+        A mod to be specified in `GameModIds`
+
+    `map`;;
+        The mod to be specified in `MapModId`
+
+    `tc`;;
+    `totalconversion`;;
+        The mod to be specified in `TotalConversionMod`
+
+    `disabled`;;
+        A disabled mod
+
+Common ATLAS options
+~~~~~~~~~~~~~~~~~~~~
+
+[horizontal]
+`atlas_TotalConversionId=<modid>`::
+    Specifies the Total Conversion to use
+
+`atlas_GameModIds=<modid>,<modid>,...`::
+    Specifies the Mod IDs to use
+
+`atlas_SessionName="<sessionname>"`::
+    The name under which the server should announce itself
+
+`atlas_RCONEnabled="True"`::
+    Enabled RCON
+
+`atlas_RCONPort=<portnum>`::
+    The port on which the server listens for RCON commands.  Must be unique on the host.
+
+`atlas_Port=<portnum>`::
+    The port on which the server listens for client connections.  Must be unique on the host.
+
+`atlas_QueryPort=<portnum>`::
+    The port on which the server listens for queries.  Must be unique on the host.
+
+`atlas_ServerPassword="<password>"`::
+    Specifies the password needed to connect to the server
+
+`atlas_ServerAdminPassword="<password>"`::
+    Specifies the server admin password, which is also the RCON
+    password.  Use of this option is discouraged - please store
+    the password in the GameUserSettings.ini file instead.
+
+`atlas_MaxPlayers=<numplayers>`::
+    The maximum number of players allowed to connect to the server
+
+`atlas_AltSaveDirectoryName="<dirname>"`::
+    Alternative directory under `ShooterGame/Saved` under which to
+    save the world files.  If multiple instances run from the same directory, this
+    must be unique between these instances.
+
+`atlasflag_NoBattlEye=true`::
+    Disables BattlEye
