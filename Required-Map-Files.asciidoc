@@ -1,5 +1,5 @@
-= Configuring your map
----------------------
+= Required Map Files
+--------------------
 
 The following files and folders *need* to be located in your ShooterGame folder. +
 
