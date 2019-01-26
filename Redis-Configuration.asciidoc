@@ -3,6 +3,7 @@ Included in the ATLAS files is a folder named AtlasTools/RedisDatabase. This fol
 {empty} +
 
 Here are some important settings in this file.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 {empty} +
 
