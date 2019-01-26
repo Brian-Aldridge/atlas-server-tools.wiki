@@ -1,0 +1,59 @@
+Included in the ATLAS files is a folder named AtlasTools/RedisDatabase. This folder contains the *redis.conf* file that will be used to successfully get your redis server working. +
+
+{empty} +
+
+Here are some important settings in this file.
+
+{empty} +
+
+Verify this is a port that is currently not in use on your system. If hosting only local servers, this port will not need to be opened on your firewall.
+
+[source]
+----
+port 6379
+----
+
+{empty} +
+
+If you would like your server to run in the background, change this setting to *yes*. This will allow redis to keep running, even if you disconnect from the server. +
+
+[source]
+----
+daemonize no
+----
+
+{empty} +
+
+If you would like to monitor that the server is running, make note of this path. When the server is up, this file will have a value in it containing the current pid of the process. +
+
+[source]
+----
+pidfile /var/run/redis_6379.pid
+----
+
+{empty} +
+
+If you would like to have a custom name for your database file, enter it here.+
+
+[source]
+----
+dbfilename redis_atlasdb.rdb
+----
+
+{empty} +
+
+If you do not change this setting, the database will reside wherever you run the command to start redis. This may not be what you intend. You can enter a set path for your database file here. +
+
+[source]
+----
+dir ./
+----
+
+{empty} +
+
+You can enter a custom password for your server. You will need to enter this password into the two required json files. +
+
+[source]
+----
+requirepass foobared
+----
