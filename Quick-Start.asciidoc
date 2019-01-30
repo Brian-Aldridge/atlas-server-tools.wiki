@@ -28,7 +28,7 @@ Redhat/Centos: sudo yum install jq
 ```
 sudo systemctl disable redis-server
 sudo service redis-server stop
-sudo adduser -m steam
+sudo useradd -m steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
 su steam -
 cd /home/steam/
