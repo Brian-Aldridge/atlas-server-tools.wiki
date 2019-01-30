@@ -1,0 +1,65 @@
+(Work In Progress)
+------------------
+Here is a quick and dirty way to set up a 2x2 grid right away.
+
+Choose for you system type:
+
+Debian
+[shell]
+```
+Debian/Ubuntu: sudo apt-get install steamcmd
+Debian/Ubuntu: sudo apt-get install redis-server
+Debian/Ubuntu: sudo apt-get install jq
+```
+Redhat
+[shell]
+```
+Redhat/Centos: sudo yum install steamcmd
+Redhat/Centos: sudo yum install redis-server
+Redhat/Centos: sudo yum install jq
+```
+[shell]
+```
+sudo systemctl disable redis-server
+sudo service stop redis-server
+sudo adduser -m steam
+curl -sL http://git.io/fh4HA | sudo bash -s steam
+su steam -
+cd /home/steam/
+ln -s /usr/games/steamcmd steamcmd
+atlasmanager install
+atlasmanager redis-start
+atlasmanager redis-status
+cd /home/steam/ATLAS/ShooterGame/
+mkdir ServerGrid
+wget https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.ServerOnly.json
+wget https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/map/ServerGrid.json
+wget -P ./ServerGrid/ https://github.com/BoiseComputer/atlas-server-tools/raw/master/map/MapImg.jpg
+pubip="$(sed -e 's/^"//' -e 's/"$//' <<<"$(dig TXT +short o-o.myaddr.l.google.com @ns1.google.com)")"
+sed -i 's/123.456.789.0/'"$pubip"'/g' ServerGrid.json
+sudo chown -R steam.root /etc/atlasmanager/
+sed -i 's/#atlas_SeamlessIP=1.2.3.4/atlas_SeamlessIP='"${myip}"'/g' /etc/atlasmanager/atlasmanager.cfg
+echo -n "Please set your desired server password [ENTER]: ";read temppass;
+sed -i 's/keyboardcat/'"$temppass"'/g' /etc/atlasmanager/instances/main.cfg;unset temppass
+cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"32330"/"32331"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"5750"/"5752"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"57550"/"57551"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"A1"/"B1"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/a2.cfg
+cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/b1.cfg
+sed -i 's/"32330"/"32332"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"5750"/"5754"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"57550"/"57552"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"A1"/"A2"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/a2.cfg
+cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/b2.cfg
+sed -i 's/"32330"/"32333"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"5750"/"5756"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"57550"/"57553"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"A1"/"B2"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/a2.cfg
+atlasmanager start @all
+atlasmanager status @all
+```
