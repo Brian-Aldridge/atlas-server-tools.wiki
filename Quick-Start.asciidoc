@@ -60,12 +60,12 @@ sed -i 's/"57550"/"57552"/g' /etc/atlasmanager/instances/a2.cfg
 sed -i 's/"A1"/"A2"/g' /etc/atlasmanager/instances/a2.cfg
 sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/a2.cfg
 cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/b2.cfg
-sed -i 's/"32330"/"32333"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"5750"/"5756"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"57550"/"57553"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"A1"/"B2"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"32330"/"32333"/g' /etc/atlasmanager/instances/b2.cfg
+sed -i 's/"5750"/"5756"/g' /etc/atlasmanager/instances/b2.cfg
+sed -i 's/"57550"/"57553"/g' /etc/atlasmanager/instances/b2.cfg
+sed -i 's/"A1"/"B2"/g' /etc/atlasmanager/instances/b2.cfg
+sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/b2.cfg
+sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/b2.cfg
 atlasmanager start @all
 atlasmanager status @all
 ```
