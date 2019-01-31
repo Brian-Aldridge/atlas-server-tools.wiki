@@ -6,8 +6,8 @@ Please use common sense. This is a list of the steps that it should take to get 
 
 Choose for you system type:
 
-Debian
-~~~~~~
+Debian/Ubuntu
+~~~~~~~~~~~~~
 
 [shell]
 ```
@@ -16,8 +16,8 @@ Debian/Ubuntu: sudo apt-get install redis-server
 Debian/Ubuntu: sudo apt-get install jq
 ```
 
-Redhat
-~~~~~~
+Redhat/Centos
+~~~~~~~~~~~~~
 [shell]
 ```
 Redhat/Centos: sudo yum install steamcmd
