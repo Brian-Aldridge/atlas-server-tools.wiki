@@ -33,7 +33,7 @@ sudo service redis-server stop
 sudo useradd -m steam -s /bin/bash
 passwd steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
-su steam -
+su - steam
 cd /home/steam/
 ln -s /usr/games/steamcmd steamcmd
 atlasmanager install
