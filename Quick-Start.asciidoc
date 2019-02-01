@@ -32,6 +32,7 @@ sudo systemctl disable redis-server
 sudo service redis-server stop
 sudo useradd -m steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
+sudo chown -R steam.root /etc/atlasmanager/
 su steam -
 cd /home/steam/
 ln -s /usr/games/steamcmd steamcmd
@@ -45,7 +46,6 @@ wget https://raw.githubusercontent.com/BoiseComputer/atlas-server-tools/master/m
 wget -P ./ServerGrid/ https://github.com/BoiseComputer/atlas-server-tools/raw/master/map/MapImg.jpg
 pubip="$(sed -e 's/^"//' -e 's/"$//' <<<"$(dig whoami.akamai.net. @ns1-1.akamaitech.net. +short)")"
 sed -i 's/123.456.789.0/'"$pubip"'/g' ServerGrid.json
-sudo chown -R steam.root /etc/atlasmanager/
 sed -i 's/#atlas_SeamlessIP=1.2.3.4/atlas_SeamlessIP='"${myip}"'/g' /etc/atlasmanager/atlasmanager.cfg
 echo -n "Please set your desired server password [ENTER]: ";read temppass;
 sed -i 's/keyboardcat/'"$temppass"'/g' /etc/atlasmanager/instances/main.cfg;unset temppass
