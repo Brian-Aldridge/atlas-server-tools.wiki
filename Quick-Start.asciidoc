@@ -11,6 +11,8 @@ Debian/Ubuntu
 
 [shell]
 ```
+Debian/Ubuntu: sudo dpkg --add-architecture i386
+Debian/Ubuntu: sudo apt-get update
 Debian/Ubuntu: sudo apt-get install steamcmd
 Debian/Ubuntu: sudo apt-get install redis-server
 Debian/Ubuntu: sudo apt-get install jq
