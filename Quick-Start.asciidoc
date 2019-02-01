@@ -35,7 +35,6 @@ passwd steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
 su - steam
 cd /home/steam/
-ln -s /usr/games/steamcmd steamcmd
 atlasmanager install
 atlasmanager redis-start
 atlasmanager redis-status
