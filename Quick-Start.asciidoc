@@ -32,7 +32,6 @@ sudo systemctl disable redis-server
 sudo service redis-server stop
 sudo useradd -m steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
-sudo chown -R steam.root /etc/atlasmanager/
 su steam -
 cd /home/steam/
 ln -s /usr/games/steamcmd steamcmd
