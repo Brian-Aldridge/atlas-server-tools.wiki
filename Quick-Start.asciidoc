@@ -26,6 +26,9 @@ Redhat/Centos: sudo yum install steamcmd
 Redhat/Centos: sudo yum install redis-server
 Redhat/Centos: sudo yum install jq
 ```
+
+'''
+
 [shell]
 ```
 sudo systemctl disable redis-server
