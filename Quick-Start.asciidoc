@@ -35,7 +35,7 @@ Install The Server
 sudo systemctl disable redis-server
 sudo service redis-server stop
 sudo useradd -m steam -s /bin/bash
-passwd steam
+sudo passwd steam
 curl -sL http://git.io/fh4HA | sudo bash -s steam
 su - steam
 cd /home/steam/
