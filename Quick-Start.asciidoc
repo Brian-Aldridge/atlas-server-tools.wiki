@@ -28,7 +28,8 @@ Redhat/Centos: sudo yum install jq
 ```
 
 '''
-
+Install The Server
+~~~~~~~~~~~~~~~~~~
 [shell]
 ```
 sudo systemctl disable redis-server
