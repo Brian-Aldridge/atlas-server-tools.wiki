@@ -50,7 +50,7 @@ wget -P ./ServerGrid/ https://github.com/BoiseComputer/atlas-server-tools/raw/ma
 pubip="$(sed -e 's/^"//' -e 's/"$//' <<<"$(dig whoami.akamai.net. @ns1-1.akamaitech.net. +short)")"
 sed -i 's/123.456.789.0/'"$pubip"'/g' ServerGrid.json
 sed -i 's/#atlas_SeamlessIP=1.2.3.4/atlas_SeamlessIP='"${myip}"'/g' /etc/atlasmanager/atlasmanager.cfg
-echo -n "Please set your desired server password [ENTER]: ";read temppass;
+echo -n "Please set your desired server admin password [ENTER]: ";read temppass;
 sed -i 's/keyboardcat/'"$temppass"'/g' /etc/atlasmanager/instances/main.cfg;unset temppass
 cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/a2.cfg
 sed -i 's/"32330"/"32331"/g' /etc/atlasmanager/instances/a2.cfg
