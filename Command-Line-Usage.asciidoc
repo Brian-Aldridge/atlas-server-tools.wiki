@@ -36,14 +36,25 @@ Instanceless commands
 `uninstall-tools`::
     Uninstalls the ATLAS server tools
     
-`redis-start`::
-    Starts the Redis server
+`redis`::
+    Options to start, stop, restart, backup, or check status of Redis
+    `--start`;;
+        Start the Redis server
 
-`redis-stop`::
-    Stops the Redis server
+    `--stop`;;
+        Stop the Redis server
 
-`redis-status`::
-    Shows if Redis is running and the PID
+    `--restart`;;
+        Restart the Redis server
+
+    `--status`;;
+        Shows if Redis is online or offline along with the pid file
+
+    `--backup`;;
+        Backup current Redis database to the ATLAS backup directory
+
+`run`::
+    Runs the server without putting it into the background
 
 `list-instances`::
     Lists the available instances
