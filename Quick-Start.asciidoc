@@ -52,18 +52,18 @@ sed -i 's/123.456.789.0/'"$pubip"'/g' ServerGrid.json
 sed -i 's/#atlas_SeamlessIP=1.2.3.4/atlas_SeamlessIP='"${myip}"'/g' /etc/atlasmanager/atlasmanager.cfg
 echo -n "Please set your desired server admin password [ENTER]: ";read temppass;
 sed -i 's/keyboardcat/'"$temppass"'/g' /etc/atlasmanager/instances/main.cfg;unset temppass
-cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"32330"/"32331"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"5750"/"5752"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"57550"/"57551"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/"A1"/"A2"/g' /etc/atlasmanager/instances/a2.cfg
-sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/a2.cfg
 cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/b1.cfg
-sed -i 's/"32330"/"32332"/g' /etc/atlasmanager/instances/b1.cfg
-sed -i 's/"5750"/"5754"/g' /etc/atlasmanager/instances/b1.cfg
-sed -i 's/"57550"/"57552"/g' /etc/atlasmanager/instances/b1.cfg
+sed -i 's/"32330"/"32331"/g' /etc/atlasmanager/instances/b1.cfg
+sed -i 's/"5750"/"5752"/g' /etc/atlasmanager/instances/b1.cfg
+sed -i 's/"57550"/"57551"/g' /etc/atlasmanager/instances/b1.cfg
 sed -i 's/"A1"/"B1"/g' /etc/atlasmanager/instances/b1.cfg
-sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/b1.cfg
+sed -i 's/atlas_ServerY=0/atlas_ServerY=1/g' /etc/atlasmanager/instances/b1.cfg
+cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"32330"/"32332"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"5750"/"5754"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"57550"/"57552"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/"A1"/"A2"/g' /etc/atlasmanager/instances/a2.cfg
+sed -i 's/atlas_ServerX=0/atlas_ServerX=1/g' /etc/atlasmanager/instances/a2.cfg
 cp /etc/atlasmanager/instances/main.cfg /etc/atlasmanager/instances/b2.cfg
 sed -i 's/"32330"/"32333"/g' /etc/atlasmanager/instances/b2.cfg
 sed -i 's/"5750"/"5756"/g' /etc/atlasmanager/instances/b2.cfg
